@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Little Garden For You</title>
+    <!-- Tailwind CSS for responsive layout & glassmorphism -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for romantic headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom romantic animations and typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 45%, #fce7f3 100%);
+        }
+
+        .font-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animated soft gradient background */
+        .bg-romantic-animated {
+            background: linear-gradient(-45deg, #fff1f2, #ffe4e6, #fce7f3, #fae8ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating envelope animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1.5deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Heartbeat pulse for seal & buttons */
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .animate-heartbeat {
+            animation: heartPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Smooth fade transitions */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.05);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        /* Glassmorphism utility */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 32px -4px rgba(244, 63, 94, 0.14);
+        }
+
+        /* Custom button press feel */
+        .btn-romantic {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-romantic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px -4px rgba(244, 63, 94, 0.35);
+        }
+        .btn-romantic:active {
+            transform: scale(0.95);
+        }
+
+        /* Note text transition */
+        .note-transition {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .note-hidden {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        /* Card visibility transition */
+        .card-transition {
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-dismissed {
+            opacity: 0 !important;
+            transform: translateY(-24px) scale(0.95) !important;
+            pointer-events: none !important;
+        }
+
+        /* Cosmic Universe Mode background transition */
+        body.cosmic-mode {
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%) !important;
+            animation: none !important;
+        }
+
+        /* Cute Cartoon Dancing Keyframes for Masha & Bear */
+        @keyframes bearGroove {
+            0%, 100% { transform: translateY(0px) rotate(-3deg) scaleY(1); }
+            25% { transform: translateY(-10px) rotate(0deg) scaleY(1.03); }
+            50% { transform: translateY(0px) rotate(3deg) scaleY(0.97); }
+            75% { transform: translateY(-10px) rotate(0deg) scaleY(1.03); }
+        }
+
+        @keyframes mashaJump {
+            0%, 100% { transform: translateY(0px) rotate(4deg); }
+            30% { transform: translateY(-22px) rotate(-6deg); }
+            50% { transform: translateY(-4px) rotate(2deg); }
+            80% { transform: translateY(-16px) rotate(-4deg); }
+        }
+
+        @keyframes waveArmLeft {
+            0%, 100% { transform: rotate(-18deg); }
+            50% { transform: rotate(28deg); }
+        }
+
+        @keyframes waveArmRight {
+            0%, 100% { transform: rotate(22deg); }
+            50% { transform: rotate(-28deg); }
+        }
+
+        @keyframes musicNoteFloat {
+            0% { opacity: 0; transform: translateY(0) scale(0.7) rotate(-10deg); }
+            30% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-55px) scale(1.2) rotate(15deg); }
+        }
+
+        .animate-bear-dance {
+            transform-origin: bottom center;
+            animation: bearGroove 1.3s ease-in-out infinite;
+        }
+
+        .animate-masha-dance {
+            transform-origin: bottom center;
+            animation: mashaJump 0.95s ease-in-out infinite;
+        }
+
+        .arm-wave-left {
+            transform-origin: 72px 115px;
+            animation: waveArmLeft 0.8s ease-in-out infinite;
+        }
+
+        .arm-wave-right {
+            transform-origin: 138px 115px;
+            animation: waveArmRight 0.8s ease-in-out infinite;
+        }
+
+        .masha-arm-left {
+            transform-origin: 54px 92px;
+            animation: waveArmLeft 0.65s ease-in-out infinite;
+        }
+
+        .masha-arm-right {
+            transform-origin: 86px 92px;
+            animation: waveArmRight 0.65s ease-in-out infinite;
+        }
+
+        .music-note-1 { animation: musicNoteFloat 2.2s ease-out infinite; }
+        .music-note-2 { animation: musicNoteFloat 2.2s ease-out 0.7s infinite; }
+        .music-note-3 { animation: musicNoteFloat 2.2s ease-out 1.4s infinite; }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body id="appBody" class="bg-romantic-animated h-screen w-screen relative overflow-hidden text-rose-950 transition-colors duration-1000">
+
+    <!-- Interactive HTML5 Canvas for Universe/Fireworks, Blooming Flowers & Petal Storms -->
+    <canvas id="gardenCanvas" class="fixed inset-0 z-0"></canvas>
+
+    <!-- DANCING CARTOON STAGE: Masha & Bear Inspired Cute Characters (Hidden until Bloom Bouquet) -->
+    <div id="cartoonStage" class="fixed inset-x-0 bottom-24 sm:bottom-28 z-10 pointer-events-none flex items-end justify-center opacity-0 translate-y-10 transition-all duration-700">
+        <div class="relative flex items-end justify-center gap-2 sm:gap-5 px-4">
+            
+            <!-- Floating Musical Notes & Hearts above them -->
+            <div class="absolute -top-10 left-1/4 text-rose-500 text-xl font-bold music-note-1">♪</div>
+            <div class="absolute -top-14 left-1/2 text-pink-500 text-2xl font-bold music-note-2">♥</div>
+            <div class="absolute -top-10 right-1/4 text-amber-500 text-xl font-bold music-note-3">♫</div>
+
+            <!-- Friendly Big Brown Bear (SVG Cartoon) -->
+            <svg class="w-36 h-44 sm:w-44 sm:h-52 animate-bear-dance drop-shadow-xl" viewBox="0 0 210 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ears -->
+                <circle cx="68" cy="44" r="18" fill="#6D4C41"/>
+                <circle cx="68" cy="44" r="10" fill="#D7CCC8"/>
+                <circle cx="142" cy="44" r="18" fill="#6D4C41"/>
+                <circle cx="142" cy="44" r="10" fill="#D7CCC8"/>
+                <!-- Legs / Feet -->
+                <ellipse cx="82" cy="218" rx="20" ry="13" fill="#4E342E"/>
+                <ellipse cx="128" cy="218" rx="20" ry="13" fill="#4E342E"/>
+                <!-- Main Torso -->
+                <ellipse cx="105" cy="154" rx="52" ry="62" fill="#6D4C41"/>
+                <!-- Soft Belly Patch -->
+                <ellipse cx="105" cy="158" rx="34" ry="44" fill="#BCAAA4"/>
+                <!-- Waving Left Arm -->
+                <g class="arm-wave-left">
+                    <rect x="34" y="106" width="44" height="22" rx="11" fill="#5D4037"/>
+                    <circle cx="36" cy="117" r="11" fill="#4E342E"/>
+                </g>
+                <!-- Waving Right Arm -->
+                <g class="arm-wave-right">
+                    <rect x="132" y="106" width="44" height="22" rx="11" fill="#5D4037"/>
+                    <circle cx="174" cy="117" r="11" fill="#4E342E"/>
+                </g>
+                <!-- Bear Head -->
+                <ellipse cx="105" cy="76" rx="44" ry="38" fill="#795548"/>
+                <!-- Muzzle -->
+                <ellipse cx="105" cy="86" rx="22" ry="17" fill="#D7CCC8"/>
+                <!-- Nose -->
+                <ellipse cx="105" cy="79" rx="8" ry="6" fill="#3E2723"/>
+                <!-- Happy Smile -->
+                <path d="M94 91 Q105 102 116 91" stroke="#3E2723" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Eyes -->
+                <circle cx="88" cy="66" r="4.5" fill="#212121"/>
+                <circle cx="89.5" cy="64.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="122" cy="66" r="4.5" fill="#212121"/>
+                <circle cx="123.5" cy="64.5" r="1.5" fill="#FFFFFF"/>
+                <!-- Rosy Cheeks -->
+                <ellipse cx="77" cy="78" rx="6" ry="3.5" fill="#F48FB1" opacity="0.7"/>
+                <ellipse cx="133" cy="78" rx="6" ry="3.5" fill="#F48FB1" opacity="0.7"/>
+            </svg>
+
+            <!-- Cute Little Girl in Pink Headscarf & Sundress (Masha-inspired SVG Cartoon) -->
+            <svg class="w-28 h-36 sm:w-32 sm:h-40 animate-masha-dance drop-shadow-xl" viewBox="0 0 140 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Little Shoes -->
+                <ellipse cx="56" cy="166" rx="11" ry="6" fill="#D81B60"/>
+                <ellipse cx="84" cy="166" rx="11" ry="6" fill="#D81B60"/>
+                <!-- Legs -->
+                <rect x="52" y="144" width="8" height="20" rx="4" fill="#FFCCBC"/>
+                <rect x="80" y="144" width="8" height="20" rx="4" fill="#FFCCBC"/>
+                <!-- Waving Arms -->
+                <g class="masha-arm-left">
+                    <rect x="28" y="86" width="28" height="11" rx="5.5" fill="#FFCCBC"/>
+                </g>
+                <g class="masha-arm-right">
+                    <rect x="84" y="86" width="28" height="11" rx="5.5" fill="#FFCCBC"/>
+                </g>
+                <!-- White Blouse -->
+                <path d="M52 84 L88 84 L94 114 L46 114 Z" fill="#FFFFFF"/>
+                <!-- Pink Sundress (Sarafan) -->
+                <path d="M50 96 L90 96 L102 148 L38 148 Z" fill="#EC407A"/>
+                <!-- Dress Straps & Gold Trim -->
+                <rect x="54" y="84" width="6" height="16" fill="#EC407A"/>
+                <rect x="80" y="84" width="6" height="16" fill="#EC407A"/>
+                <path d="M40 142 L100 142" stroke="#FCE4EC" stroke-width="3" stroke-dasharray="6 4"/>
+                <!-- Pink Headscarf Back -->
+                <path d="M36 52 C36 22, 104 22, 104 52 L110 82 L30 82 Z" fill="#F06292"/>
+                <!-- Scarf Knot at Neck -->
+                <circle cx="70" cy="83" r="7" fill="#D81B60"/>
+                <path d="M66 85 L58 98 L68 94 Z" fill="#F06292"/>
+                <path d="M74 85 L82 98 L72 94 Z" fill="#F06292"/>
+                <!-- Cute Face -->
+                <circle cx="70" cy="56" r="24" fill="#FFE0B2"/>
+                <!-- Blonde Bangs -->
+                <path d="M50 46 Q62 34 70 46 Q78 34 90 46 Q78 30 70 32 Q62 30 50 46 Z" fill="#FDD835"/>
+                <!-- Big Sparkling Green Eyes -->
+                <circle cx="61" cy="56" r="4.5" fill="#2E7D32"/>
+                <circle cx="62.2" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                <circle cx="79" cy="56" r="4.5" fill="#2E7D32"/>
+                <circle cx="80.2" cy="54.5" r="1.5" fill="#FFFFFF"/>
+                <!-- Rosy Cheeks -->
+                <circle cx="53" cy="63" r="4" fill="#FF8A80" opacity="0.65"/>
+                <circle cx="87" cy="63" r="4" fill="#FF8A80" opacity="0.65"/>
+                <!-- Big Joyful Laughing Smile -->
+                <path d="M62 66 Q70 76 78 66 Z" fill="#E53935"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- START SCREEN: Romantic Envelope Surprise -->
+    <div id="introOverlay" class="fixed inset-0 z-30 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-rose-100/90 via-pink-50/90 to-fuchsia-100/90 backdrop-blur-md">
+        <div class="max-w-sm w-full text-center animate-float">
+            <!-- Envelope Card -->
+            <div id="openEnvelopeBtn" role="button" tabindex="0" aria-label="Open Your Surprise" 
+                 class="cursor-pointer group relative mx-auto w-72 sm:w-80 h-48 bg-gradient-to-br from-rose-50 to-pink-100 rounded-2xl shadow-2xl border-2 border-white flex flex-col items-center justify-center p-6 overflow-hidden transition-transform duration-300 hover:scale-105 active:scale-95">
+                
+                <!-- Decorative Envelope Flap Lines (SVG) -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 192" preserveAspectRatio="none">
+                    <path d="M0,0 L160,105 L320,0" fill="none" stroke="rgba(244, 63, 94, 0.22)" stroke-width="2"/>
+                    <path d="M0,192 L120,90 M320,192 L200,90" fill="none" stroke="rgba(244, 63, 94, 0.15)" stroke-width="1.5"/>
+                </svg>
+
+                <!-- Wax Seal Heart -->
+                <div class="relative z-10 w-16 h-16 rounded-full bg-gradient-to-tr from-rose-600 to-pink-500 shadow-lg flex items-center justify-center text-white animate-heartbeat border-2 border-rose-200">
+                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <p class="relative z-10 mt-4 font-romantic text-xl font-bold text-rose-800 tracking-wide">
+                    For Someone Special
+                </p>
+                <span class="relative z-10 mt-1 text-xs font-medium uppercase tracking-widest text-rose-500 group-hover:text-rose-700 transition-colors">
+                    Tap to Open Your Surprise
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN GARDEN UI (Revealed after opening envelope) -->
+    <main id="mainUI" class="relative z-20 h-full w-full flex flex-col justify-between p-4 sm:p-6 pointer-events-none opacity-0 translate-y-4">
+        
+        <!-- Top Header & Glassmorphism Love Note Card (Dismissible so animations shine!) -->
+        <header id="loveCardWrapper" class="w-full max-w-lg mx-auto pointer-events-auto card-transition">
+            <div class="glass-panel rounded-3xl p-5 sm:p-6 text-center relative overflow-hidden">
+                <!-- Subtle top shimmer accent -->
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-300 via-pink-500 to-rose-300"></div>
+                
+                <!-- Close / Hide Card Button so she can enjoy full-screen animations -->
+                <button id="btnCloseCard" aria-label="Hide Love Note" title="Hide card to view full screen"
+                        class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-rose-100/80 hover:bg-rose-200 text-rose-600 flex items-center justify-center transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+
+                <div class="flex items-center justify-center gap-2 text-rose-500 text-xs font-semibold uppercase tracking-widest mb-1">
+                    <span>✦</span>
+                    <span>Across The Distance, Just For You</span>
+                    <span>✦</span>
+                </div>
+                
+                <h1 class="font-romantic text-2xl sm:text-3xl font-bold text-rose-900 mb-3">
+                    My lady
+                </h1>
+
+                <!-- Love Note Display Box -->
+                <div class="bg-white/60 rounded-2xl p-4 border border-rose-100/80 shadow-inner min-h-[88px] flex items-center justify-center">
+                    <p id="loveNoteText" class="note-transition text-sm sm:text-base text-rose-800 italic leading-relaxed font-medium">
+                        "Dear Yvvyy, I am a coward, I should be saying this to your face not through this letter. But I want you to know you are special and I'm love with you, far more please accept this kind of Gift...."
+                    </p>
+                </div>
+
+                <!-- Interactive Hint Badge -->
+                <div class="mt-3 flex items-center justify-center gap-1.5 text-xs text-rose-600/90 font-medium">
+                    <span id="plantModeIndicator" class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                    <span id="hintText">Tap anywhere on the screen to plant a flower 🌸</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bottom Action Control Dock -->
+        <footer class="w-full max-w-xl mx-auto pointer-events-auto pb-1 sm:pb-2">
+            <div class="glass-panel rounded-3xl p-3 sm:p-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                    
+                    <!-- Button 1: Show / Cycle Love Note -->
+                    <button id="btnLoveNote" class="btn-romantic flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white font-medium text-xs sm:text-sm shadow-md cursor-pointer">
+                        <span class="text-lg sm:text-xl leading-none">💌</span>
+                        <span>Love Note</span>
+                    </button>
+
+                    <!-- Button 2: Shower with Petals (Hides note & floods screen with petals) -->
+                    <button id="btnPetalShower" class="btn-romantic flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-white/90 hover:bg-white text-rose-700 border border-rose-200 font-medium text-xs sm:text-sm shadow-sm cursor-pointer">
+                        <span class="text-lg sm:text-xl leading-none">🌸</span>
+                        <span>Petal Shower</span>
+                    </button>
+
+                    <!-- Button 3: Make it Sparkle (Cosmic Universe + Fireworks show) -->
+                    <button id="btnSparkle" class="btn-romantic flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-white/90 hover:bg-white text-rose-700 border border-rose-200 font-medium text-xs sm:text-sm shadow-sm cursor-pointer">
+                        <span class="text-lg sm:text-xl leading-none">🎆</span>
+                        <span>Make Sparkle</span>
+                    </button>
+
+                    <!-- Button 4: Bloom Bouquet + Masha & Bear Dancing -->
+                    <button id="btnPlantBouquet" class="btn-romantic flex flex-col items-center justify-center gap-1 py-3 px-2 rounded-2xl bg-white/90 hover:bg-white text-rose-700 border border-rose-200 font-medium text-xs sm:text-sm shadow-sm cursor-pointer">
+                        <span class="text-lg sm:text-xl leading-none">🐻</span>
+                        <span>Bloom Bouquet</span>
+                    </button>
+
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * ROMANTIC INTERACTIVE FLOWER GARDEN & COSMIC FIREWORKS ENGINE
+         * Self-contained HTML5 Canvas + SVG animation tailored for long-distance calls.
+         */
+        (() => {
+            const canvas = document.getElementById('gardenCanvas');
+            const ctx = canvas.getContext('2d');
+            const appBody = document.getElementById('appBody');
+
+            // UI Elements
+            const introOverlay = document.getElementById('introOverlay');
+            const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+            const mainUI = document.getElementById('mainUI');
+            const loveCardWrapper = document.getElementById('loveCardWrapper');
+            const btnCloseCard = document.getElementById('btnCloseCard');
+            const loveNoteText = document.getElementById('loveNoteText');
+            const hintText = document.getElementById('hintText');
+            const cartoonStage = document.getElementById('cartoonStage');
+
+            // Action Buttons
+            const btnLoveNote = document.getElementById('btnLoveNote');
+            const btnPetalShower = document.getElementById('btnPetalShower');
+            const btnSparkle = document.getElementById('btnSparkle');
+            const btnPlantBouquet = document.getElementById('btnPlantBouquet');
+
+            // Romantic Notes crafted for someone you connect with through calls & haven't met yet
+            const loveNotes = [
+                "We haven’t even met in person yet, and somehow hearing your voice on our calls has already become my favorite part of every day.",
+                "Miles apart and only talking through a screen, yet you make me smile harder than anyone right next to me ever could.",
+                "Every call with you feels too short. I’m already counting down the days until I finally get to see that smile in person.",
+                "Until I can hand you real flowers face-to-face, I made this little garden so you know I’m thinking of you.",
+                "Even across the distance, your laugh brightens my whole world. I can’t wait for the day our first hello happens in person. ❤️",
+                "Out of billions of people in the universe, I’m so glad my phone connected me to you."
+            ];
+            let currentNoteIndex = 0;
+
+            // Color Palettes for Flowers
+            const flowerPalettes = [
+                { petals: ['#fb7185', '#f43f5e', '#ffe4e6'], center: '#fef08a' },
+                { petals: ['#f472b6', '#ec4899', '#fce7f3'], center: '#fde047' },
+                { petals: ['#c084fc', '#a855f7', '#f3e8ff'], center: '#fef9c3' },
+                { petals: ['#fb923c', '#f97316', '#ffedd5'], center: '#fffbeb' },
+                { petals: ['#e879f9', '#d946ef', '#fae8ff'], center: '#fef08a' }
+            ];
+
+            // State Arrays & Scene Modes
+            let flowers = [];
+            let petals = [];
+            let particles = [];
+            let stars = [];
+            let shootingStars = [];
+            let fireworkRockets = [];
+            let width = 0;
+            let height = 0;
+            let isGardenUnlocked = false;
+            let isCosmicMode = false;
+            let fireworkInterval = null;
+
+            // Card Visibility Helpers
+            function hideLoveCard() {
+                loveCardWrapper.classList.add('card-dismissed');
+            }
+
+            function showLoveCard() {
+                loveCardWrapper.classList.remove('card-dismissed');
+            }
+
+            // Scene Mode Switchers
+            function setCosmicMode(active) {
+                isCosmicMode = active;
+                if (active) {
+                    appBody.classList.add('cosmic-mode');
+                    hideCartoons();
+                    initStarfield();
+                } else {
+                    appBody.classList.remove('cosmic-mode');
+                    if (fireworkInterval) {
+                        clearInterval(fireworkInterval);
+                        fireworkInterval = null;
+                    }
+                }
+            }
+
+            function showCartoons() {
+                cartoonStage.classList.remove('opacity-0', 'translate-y-10');
+                cartoonStage.classList.add('opacity-100', 'translate-y-0');
+            }
+
+            function hideCartoons() {
+                cartoonStage.classList.add('opacity-0', 'translate-y-10');
+                cartoonStage.classList.remove('opacity-100', 'translate-y-0');
+            }
+
+            // Resize Handler for High-DPI Displays
+            function resizeCanvas() {
+                const dpr = window.devicePixelRatio || 1;
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                if (isCosmicMode) initStarfield();
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            /**
+             * COSMIC UNIVERSE & FIREWORKS CLASSES
+             */
+            class CosmicStar {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.radius = 0.6 + Math.random() * 2.1;
+                    this.twinkleSpeed = 0.02 + Math.random() * 0.05;
+                    this.phase = Math.random() * Math.PI * 2;
+                    this.color = ['#ffffff', '#fde047', '#fbcfe8', '#bae6fd', '#e9d5ff'][Math.floor(Math.random() * 5)];
+                }
+
+                draw(ctx, time) {
+                    const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * this.twinkleSpeed + this.phase));
+                    ctx.save();
+                    ctx.globalAlpha = alpha;
+                    ctx.fillStyle = this.color;
+                    ctx.shadowColor = this.color;
+                    ctx.shadowBlur = this.radius * 3;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            class ShootingStar {
+                constructor() {
+                    this.x = Math.random() * width * 0.8;
+                    this.y = Math.random() * height * 0.4;
+                    this.len = 70 + Math.random() * 90;
+                    this.speed = 11 + Math.random() * 7;
+                    this.angle = Math.PI / 5 + (Math.random() - 0.5) * 0.2;
+                    this.alpha = 1;
+                }
+
+                update() {
+                    this.x += Math.cos(this.angle) * this.speed;
+                    this.y += Math.sin(this.angle) * this.speed;
+                    this.alpha -= 0.022;
+                }
+
+                draw(ctx) {
+                    if (this.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    const tailX = this.x - Math.cos(this.angle) * this.len;
+                    const tailY = this.y - Math.sin(this.angle) * this.len;
+                    const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
+                    grad.addColorStop(0, '#ffffff');
+                    grad.addColorStop(0.4, '#f472b6');
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.5;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            class FireworkRocket {
+                constructor(targetX, targetY) {
+                    this.x = targetX + (Math.random() - 0.5) * 80;
+                    this.y = height + 10;
+                    this.targetX = targetX;
+                    this.targetY = targetY;
+                    this.speed = 7 + Math.random() * 3;
+                    const angle = Math.atan2(targetY - this.y, targetX - this.x);
+                    this.vx = Math.cos(angle) * this.speed;
+                    this.vy = Math.sin(angle) * this.speed;
+                    this.hue = Math.floor(Math.random() * 360);
+                    this.trail = [];
+                    this.exploded = false;
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 8) this.trail.shift();
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (this.y <= this.targetY) {
+                        this.exploded = true;
+                        explodeFirework(this.x, this.y, this.hue);
+                    }
+                }
+
+                draw(ctx) {
+                    ctx.save();
+                    for (let i = 0; i < this.trail.length; i++) {
+                        const pt = this.trail[i];
+                        ctx.globalAlpha = i / this.trail.length;
+                        ctx.fillStyle = `hsl(${this.hue}, 100%, 70%)`;
+                        ctx.beginPath();
+                        ctx.arc(pt.x, pt.y, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            function initStarfield() {
+                stars = [];
+                const starCount = Math.min(160, Math.floor((width * height) / 6000));
+                for (let i = 0; i < starCount; i++) {
+                    stars.push(new CosmicStar());
+                }
+            }
+
+            function drawGalaxyNebula(ctx, time) {
+                const cx = width * 0.5;
+                const cy = height * 0.42;
+                const maxR = Math.max(width, height) * 0.55;
+
+                // Glowing cosmic nebula clouds
+                const grad = ctx.createRadialGradient(cx, cy, 15, cx, cy, maxR);
+                grad.addColorStop(0, 'rgba(236, 72, 153, 0.24)');
+                grad.addColorStop(0.35, 'rgba(139, 92, 246, 0.16)');
+                grad.addColorStop(0.7, 'rgba(30, 58, 138, 0.10)');
+                grad.addColorStop(1, 'rgba(9, 10, 15, 0)');
+
+                ctx.save();
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+
+                // Subtle rotating spiral galaxy arms
+                ctx.translate(cx, cy);
+                ctx.rotate(time * 0.002);
+                for (let arm = 0; arm < 2; arm++) {
+                    ctx.rotate(Math.PI);
+                    for (let i = 0; i < 45; i++) {
+                        const angle = i * 0.18;
+                        const dist = i * (Math.min(width, height) * 0.008);
+                        const sx = Math.cos(angle) * dist;
+                        const sy = Math.sin(angle) * dist * 0.65;
+                        ctx.fillStyle = i % 2 === 0 ? 'rgba(244, 114, 182, 0.25)' : 'rgba(167, 139, 250, 0.25)';
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, 2 + (i % 3), 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+            }
+
+            function explodeFirework(x, y, baseHue) {
+                const count = 58;
+                const isHeartShape = Math.random() > 0.55;
+
+                for (let i = 0; i < count; i++) {
+                    const p = new SparkleParticle(x, y, false);
+                    const hue = (baseHue + (Math.random() - 0.5) * 50) % 360;
+                    p.color = `hsl(${hue}, 100%, 68%)`;
+                    p.size = 2.5 + Math.random() * 2.5;
+                    p.decay = 0.011 + Math.random() * 0.01;
+                    p.gravity = 0.045;
+
+                    if (isHeartShape) {
+                        const t = (i / count) * Math.PI * 2;
+                        const hx = 16 * Math.pow(Math.sin(t), 3);
+                        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                        p.vx = hx * 0.28;
+                        p.vy = hy * 0.28;
+                    } else {
+                        const angle = (i / count) * Math.PI * 2;
+                        const speed = 2.5 + Math.random() * 5.2;
+                        p.vx = Math.cos(angle) * speed;
+                        p.vy = Math.sin(angle) * speed;
+                    }
+                    particles.push(p);
+                }
+            }
+
+            /**
+             * CLASS: BloomingFlower
+             */
+            class BloomingFlower {
+                constructor(targetX, targetY, hasStem = true) {
+                    this.targetX = targetX;
+                    this.targetY = targetY;
+                    this.hasStem = hasStem;
+                    this.startX = targetX + (Math.random() - 0.5) * 60;
+                    this.startY = height + 10;
+                    
+                    this.stemProgress = hasStem ? 0 : 1;
+                    this.bloomProgress = 0;
+                    this.stemSpeed = 0.022 + Math.random() * 0.015;
+                    this.bloomSpeed = 0.024 + Math.random() * 0.015;
+
+                    this.palette = flowerPalettes[Math.floor(Math.random() * flowerPalettes.length)];
+                    this.petalCount = Math.floor(Math.random() * 3) + 5;
+                    this.maxRadius = 22 + Math.random() * 18;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.swayOffset = Math.random() * Math.PI * 2;
+                    this.swaySpeed = 0.015 + Math.random() * 0.01;
+                    
+                    this.ctrlX = (this.startX + this.targetX) / 2 + (Math.random() - 0.5) * 70;
+                    this.ctrlY = (this.startY + this.targetY) / 2;
+                }
+
+                update(time) {
+                    if (this.stemProgress < 1) {
+                        this.stemProgress = Math.min(1, this.stemProgress + this.stemSpeed);
+                    } else if (this.bloomProgress < 1) {
+                        this.bloomProgress = Math.min(1, this.bloomProgress + this.bloomSpeed);
+                    }
+                    this.currentSway = Math.sin(time * this.swaySpeed + this.swayOffset) * 5;
+                }
+
+                draw(ctx) {
+                    const tipX = this.targetX + (this.hasStem ? this.currentSway : this.currentSway * 0.3);
+                    const tipY = this.targetY;
+
+                    if (this.hasStem) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(this.startX, this.startY);
+                        
+                        const t = this.stemProgress;
+                        const curX = (1 - t) * (1 - t) * this.startX + 2 * (1 - t) * t * this.ctrlX + t * t * tipX;
+                        const curY = (1 - t) * (1 - t) * this.startY + 2 * (1 - t) * t * this.ctrlY + t * t * tipY;
+                        const curCtrlX = (1 - t) * this.startX + t * this.ctrlX;
+                        const curCtrlY = (1 - t) * this.startY + t * this.ctrlY;
+
+                        ctx.quadraticCurveTo(curCtrlX, curCtrlY, curX, curY);
+                        ctx.strokeStyle = isCosmicMode ? '#84cc16' : '#4d7c0f';
+                        ctx.lineWidth = 3.2;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+
+                        if (this.stemProgress > 0.55) {
+                            const leafScale = Math.min(1, (this.stemProgress - 0.55) * 2.5);
+                            const midX = 0.25 * this.startX + 0.5 * this.ctrlX + 0.25 * tipX;
+                            const midY = 0.25 * this.startY + 0.5 * this.ctrlY + 0.25 * tipY;
+                            this.drawLeaf(ctx, midX, midY, -0.6, leafScale);
+                            this.drawLeaf(ctx, midX, midY - 12, 0.6, leafScale);
+                        }
+                        ctx.restore();
+                    }
+
+                    if (this.bloomProgress > 0) {
+                        const ease = 1 - Math.pow(1 - this.bloomProgress, 3);
+                        const radius = this.maxRadius * ease;
+
+                        ctx.save();
+                        ctx.translate(tipX, tipY);
+                        ctx.rotate(this.rotation + this.currentSway * 0.02);
+
+                        for (let i = 0; i < this.petalCount; i++) {
+                            const angle = (i * Math.PI * 2) / this.petalCount;
+                            ctx.save();
+                            ctx.rotate(angle);
+                            
+                            const grad = ctx.createRadialGradient(0, -radius * 0.3, 2, 0, -radius * 0.6, radius);
+                            grad.addColorStop(0, this.palette.petals[2]);
+                            grad.addColorStop(0.5, this.palette.petals[0]);
+                            grad.addColorStop(1, this.palette.petals[1]);
+
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            ctx.bezierCurveTo(-radius * 0.55, -radius * 0.4, -radius * 0.45, -radius * 1.15, 0, -radius * 1.2);
+                            ctx.bezierCurveTo(radius * 0.45, -radius * 1.15, radius * 0.55, -radius * 0.4, 0, 0);
+                            ctx.fillStyle = grad;
+                            ctx.fill();
+                            ctx.restore();
+                        }
+
+                        ctx.beginPath();
+                        ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
+                        ctx.fillStyle = this.palette.center;
+                        ctx.shadowColor = 'rgba(250, 204, 21, 0.7)';
+                        ctx.shadowBlur = 10;
+                        ctx.fill();
+
+                        ctx.restore();
+                    }
+                }
+
+                drawLeaf(ctx, x, y, angle, scale) {
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(angle);
+                    ctx.scale(scale, scale);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.quadraticCurveTo(14, -10, 26, 0);
+                    ctx.quadraticCurveTo(14, 10, 0, 0);
+                    ctx.fillStyle = '#65a30d';
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            /**
+             * CLASS: FloatingPetal (Supports massive screen-filling petal storms!)
+             */
+            class FloatingPetal {
+                constructor(x = Math.random() * width, y = -20, storm = false) {
+                    this.x = x;
+                    this.y = y;
+                    this.storm = storm;
+                    this.size = storm ? (9 + Math.random() * 11) : (7 + Math.random() * 8);
+                    this.speedY = storm ? (2.2 + Math.random() * 3.2) : (0.7 + Math.random() * 1.3);
+                    this.speedX = storm ? ((Math.random() - 0.5) * 3.2) : ((Math.random() - 0.5) * 1.5);
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.07;
+                    this.swayFreq = 0.018 + Math.random() * 0.025;
+                    this.swayAmp = storm ? (1.8 + Math.random() * 2.5) : (1 + Math.random() * 1.8);
+                    this.phase = Math.random() * Math.PI * 2;
+                    this.color = ['#fda4af', '#f43f5e', '#f9a8d4', '#fbcfe8', '#fecdd3', '#fb7185'][Math.floor(Math.random() * 6)];
+                    this.opacity = 0.8 + Math.random() * 0.2;
+                }
+
+                update(time) {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(time * this.swayFreq + this.phase) * this.swayAmp;
+                    this.rotation += this.rotSpeed;
+
+                    if (this.y > height + 30) {
+                        if (petals.length > 42) {
+                            this.dead = true;
+                        } else {
+                            this.y = -20;
+                            this.x = Math.random() * width;
+                        }
+                    }
+                }
+
+                draw(ctx) {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation);
+                    ctx.globalAlpha = this.opacity;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size);
+                    ctx.bezierCurveTo(this.size * 0.85, -this.size * 0.5, this.size * 0.85, this.size * 0.6, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.85, this.size * 0.6, -this.size * 0.85, -this.size * 0.5, 0, -this.size);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            /**
+             * CLASS: SparkleParticle
+             */
+            class SparkleParticle {
+                constructor(x, y, isHeart = false) {
+                    this.x = x;
+                    this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 1.5 + Math.random() * 4.5;
+                    this.vx = Math.cos(angle) * velocity;
+                    this.vy = Math.sin(angle) * velocity - 1.5;
+                    this.gravity = 0.06;
+                    this.alpha = 1;
+                    this.decay = 0.014 + Math.random() * 0.015;
+                    this.size = isHeart ? (7 + Math.random() * 6) : (2.5 + Math.random() * 3.5);
+                    this.isHeart = isHeart;
+                    this.color = ['#f43f5e', '#ec4899', '#fbbf24', '#f472b6', '#ffffff'][Math.floor(Math.random() * 5)];
+                }
+
+                update() {
+                    this.vy += this.gravity;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                }
+
+                draw(ctx) {
+                    if (this.alpha <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.alpha);
+                    ctx.translate(this.x, this.y);
+                    ctx.fillStyle = this.color;
+
+                    if (this.isHeart) {
+                        const s = this.size * 0.12;
+                        ctx.scale(s, s);
+                        ctx.beginPath();
+                        ctx.moveTo(0, 0);
+                        ctx.bezierCurveTo(-5, -5, -10, 2, 0, 10);
+                        ctx.bezierCurveTo(10, 2, 5, -5, 0, 0);
+                        ctx.fill();
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+            }
+
+            // Initialize gentle background petals
+            function initAmbientPetals() {
+                for (let i = 0; i < 26; i++) {
+                    petals.push(new FloatingPetal(Math.random() * width, Math.random() * height));
+                }
+            }
+
+            // Plant initial meadow
+            function plantInitialMeadow() {
+                const count = Math.min(14, Math.max(7, Math.floor(width / 65)));
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const x = (width / (count + 1)) * (i + 1) + (Math.random() - 0.5) * 35;
+                        const y = height - (95 + Math.random() * 140);
+                        flowers.push(new BloomingFlower(x, y, true));
+                    }, i * 140);
+                }
+            }
+
+            // Celebratory sparkle & heart burst
+            function triggerSparkleBurst(x, y, count = 28) {
+                for (let i = 0; i < count; i++) {
+                    particles.push(new SparkleParticle(x, y, i % 3 === 0));
+                }
+            }
+
+            // Main Animation Loop
+            let frameTime = 0;
+            function animate() {
+                frameTime++;
+                ctx.clearRect(0, 0, width, height);
+
+                // 0. Draw Cosmic Universe Layer if active
+                if (isCosmicMode) {
+                    drawGalaxyNebula(ctx, frameTime);
+                    stars.forEach(star => star.draw(ctx, frameTime));
+
+                    if (Math.random() < 0.03) {
+                        shootingStars.push(new ShootingStar());
+                    }
+                    for (let i = shootingStars.length - 1; i >= 0; i--) {
+                        shootingStars[i].update();
+                        shootingStars[i].draw(ctx);
+                        if (shootingStars[i].alpha <= 0) shootingStars.splice(i, 1);
+                    }
+
+                    for (let i = fireworkRockets.length - 1; i >= 0; i--) {
+                        fireworkRockets[i].update();
+                        fireworkRockets[i].draw(ctx);
+                        if (fireworkRockets[i].exploded) fireworkRockets.splice(i, 1);
+                    }
+                }
+
+                // 1. Update & Draw Flowers
+                flowers.forEach(flower => {
+                    flower.update(frameTime);
+                    flower.draw(ctx);
+                });
+
+                if (flowers.length > 52) {
+                    flowers.splice(0, flowers.length - 52);
+                }
+
+                // 2. Update & Draw Floating Petals
+                for (let i = petals.length - 1; i >= 0; i--) {
+                    petals[i].update(frameTime);
+                    petals[i].draw(ctx);
+                    if (petals[i].dead) {
+                        petals.splice(i, 1);
+                    }
+                }
+
+                // 3. Update & Draw Sparkles / Fireworks / Hearts
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw(ctx);
+                    if (particles[i].alpha <= 0) {
+                        particles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            initAmbientPetals();
+            animate();
+
+            /**
+             * INTERACTIVE EVENT HANDLERS
+             */
+
+            // 1. Unlock Garden from Envelope Screen
+            function unlockGarden() {
+                if (isGardenUnlocked) return;
+                isGardenUnlocked = true;
+
+                introOverlay.classList.add('fade-out');
+                mainUI.classList.remove('opacity-0', 'translate-y-4');
+                mainUI.classList.add('fade-in');
+
+                triggerSparkleBurst(width / 2, height / 2, 45);
+                plantInitialMeadow();
+            }
+
+            openEnvelopeBtn.addEventListener('click', unlockGarden);
+            openEnvelopeBtn.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') unlockGarden();
+            });
+
+            // Close button on Love Note Card
+            btnCloseCard.addEventListener('click', hideLoveCard);
+
+            // 2. Tap/Click anywhere on Canvas
+            canvas.addEventListener('pointerdown', (e) => {
+                if (!isGardenUnlocked) return;
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                if (isCosmicMode) {
+                    // Launch a firework right where she taps in the night sky!
+                    fireworkRockets.push(new FireworkRocket(x, y));
+                } else {
+                    const growStem = y > height * 0.42;
+                    flowers.push(new BloomingFlower(x, y, growStem));
+                    triggerSparkleBurst(x, y, 16);
+                }
+            });
+
+            // 3. Button: Show & Cycle Through Long-Distance Love Notes
+            btnLoveNote.addEventListener('click', () => {
+                const wasHidden = loveCardWrapper.classList.contains('card-dismissed');
+                showLoveCard();
+
+                if (!wasHidden) {
+                    loveNoteText.classList.add('note-hidden');
+                    setTimeout(() => {
+                        currentNoteIndex = (currentNoteIndex + 1) % loveNotes.length;
+                        loveNoteText.textContent = `"${loveNotes[currentNoteIndex]}"`;
+                        loveNoteText.classList.remove('note-hidden');
+                    }, 260);
+                }
+
+                triggerSparkleBurst(width / 2, height * 0.22, 22);
+            });
+
+            // 4. Button: Shower with Petals (Hides note card & floods entire screen with swirling petals!)
+            btnPetalShower.addEventListener('click', () => {
+                hideLoveCard();
+                setCosmicMode(false);
+                hideCartoons();
+
+                // Massive multi-wave petal storm across the entire viewport
+                for (let i = 0; i < 165; i++) {
+                    setTimeout(() => {
+                        const startX = Math.random() * width;
+                        const startY = -20 - Math.random() * 140;
+                        petals.push(new FloatingPetal(startX, startY, true));
+                    }, i * 16);
+                }
+            });
+
+            // 5. Button: Make it Sparkle (Hides note card & launches Cosmic Universe + Fireworks show!)
+            btnSparkle.addEventListener('click', () => {
+                hideLoveCard();
+                setCosmicMode(true);
+
+                // Immediate grand opening volley of fireworks
+                for (let i = 0; i < 5; i++) {
+                    setTimeout(() => {
+                        const tx = width * (0.18 + Math.random() * 0.64);
+                        const ty = height * (0.16 + Math.random() * 0.34);
+                        fireworkRockets.push(new FireworkRocket(tx, ty));
+                    }, i * 260);
+                }
+
+                // Continuous fireworks show while in universe mode
+                if (fireworkInterval) clearInterval(fireworkInterval);
+                fireworkInterval = setInterval(() => {
+                    if (!isCosmicMode) return;
+                    const tx = width * (0.15 + Math.random() * 0.7);
+                    const ty = height * (0.15 + Math.random() * 0.38);
+                    fireworkRockets.push(new FireworkRocket(tx, ty));
+                }, 950);
+            });
+
+            // 6. Button: Bloom Bouquet (Hides note card, blooms flowers & brings out dancing Masha & Bear!)
+            btnPlantBouquet.addEventListener('click', () => {
+                hideLoveCard();
+                setCosmicMode(false);
+                showCartoons();
+
+                // Bloom a rich bouquet framing the dancing characters
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const bx = width * (0.08 + Math.random() * 0.84);
+                        const by = height * (0.45 + Math.random() * 0.38);
+                        flowers.push(new BloomingFlower(bx, by, true));
+                        triggerSparkleBurst(bx, by, 14);
+                    }, i * 110);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
